@@ -6,12 +6,12 @@ import { Sparkles, ShieldCheck, ArrowRight } from '@lucide/astro';
   <!-- OUTER SHIMMER CONTAINER -->
   <div
     id="pb-card"
-    class="relative rounded-3xl p-[1.5px] overflow-hidden opacity-0"
+    class="reveal relative rounded-3xl p-[1.5px] overflow-hidden"
   >
-    <!-- 1. SHIMMER LIGHT (Rotating Conic Gradient) -->
+    <!-- 1. SHIMMER LIGHT (Rotating Conic Gradient via Pure CSS) -->
     <div
       id="pb-shimmer"
-      class="absolute -inset-[150%] aspect-square m-auto bg-[conic-gradient(from_0deg,transparent_0_300deg,rgba(250,204,21,0.8)_330deg,rgba(59,130,246,0.9)_360deg)] pointer-events-none"
+      class="absolute -inset-[150%] aspect-square m-auto bg-[conic-gradient(from_0deg,transparent_0_300deg,rgba(250,204,21,0.8)_330deg,rgba(59,130,246,0.9)_360deg)] pointer-events-none animate-shimmer-spin"
     ></div>
 
     <!-- 2. INNER MAIN CARD CONTENT -->
@@ -25,7 +25,7 @@ import { Sparkles, ShieldCheck, ArrowRight } from '@lucide/astro';
         <div class="max-w-2xl text-center md:text-left">
           <div
             id="pb-badge"
-            class="inline-flex items-center gap-2 bg-yellow-400/10 text-yellow-400 border border-yellow-400/20 text-xs font-bold px-3.5 py-1.5 rounded-full mb-4 opacity-0"
+            class="reveal delay-100 inline-flex items-center gap-2 bg-yellow-400/10 text-yellow-400 border border-yellow-400/20 text-xs font-bold px-3.5 py-1.5 rounded-full mb-4"
           >
             <Sparkles class="w-3.5 h-3.5" />
             <span>FLEXIBLE BUDGET & TRANSPARENT PRICING</span>
@@ -33,14 +33,14 @@ import { Sparkles, ShieldCheck, ArrowRight } from '@lucide/astro';
 
           <h3
             id="pb-headline"
-            class="text-2xl sm:text-3xl md:text-4xl font-black font-heading leading-tight mb-3 opacity-0"
+            class="reveal delay-200 text-2xl sm:text-3xl md:text-4xl font-black font-heading leading-tight mb-3"
           >
             Mau Tahu Estimasi Biaya & Penawaran Proyek Anda?
           </h3>
 
           <p
             id="pb-body"
-            class="text-slate-300 text-sm sm:text-base font-medium leading-relaxed opacity-0"
+            class="reveal delay-300 text-slate-300 text-sm sm:text-base font-medium leading-relaxed"
           >
             Setiap bisnis punya kebutuhan beda. Chat langsung untuk diskusi{' '}
             <span class="text-yellow-400 font-semibold">
@@ -51,7 +51,7 @@ import { Sparkles, ShieldCheck, ArrowRight } from '@lucide/astro';
 
           <div
             id="pb-trust"
-            class="flex flex-wrap items-center justify-center md:justify-start gap-4 text-xs font-semibold text-slate-400 pt-4 opacity-0"
+            class="reveal delay-500 flex flex-wrap items-center justify-center md:justify-start gap-4 text-xs font-semibold text-slate-400 pt-4"
           >
             <span class="flex items-center gap-1.5">
               <ShieldCheck class="w-4 h-4 text-yellow-400" /> Bisa Disesuaikan
@@ -65,9 +65,9 @@ import { Sparkles, ShieldCheck, ArrowRight } from '@lucide/astro';
         </div>
 
         <!-- CTA Button -->
-        <div id="pb-cta" class="shrink-0 w-full md:w-auto opacity-0">
+        <div id="pb-cta" class="reveal delay-500 shrink-0 w-full md:w-auto">
           <a
-            href="https://wa.me/628XXXXXXXXX?text=Halo%20Studion%20Web,%20mau%20tanya%20estimasi%20harga%20dan%20penawaran%20website%20dong"
+            href="https://wa.me/628982177722?text=Halo%20Studion%20Web,%20mau%20tanya%20estimasi%20harga%20dan%20penawaran%20website%20dong"
             target="_blank"
             rel="noopener noreferrer"
             class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-black text-base px-8 py-4 rounded-2xl shadow-xl hover:shadow-yellow-400/20 hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer"
@@ -84,70 +84,17 @@ import { Sparkles, ShieldCheck, ArrowRight } from '@lucide/astro';
   </div>
 </section>
 
-<script>
-  import { gsap } from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+<style>
+  @keyframes shimmerSpin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
 
-  gsap.registerPlugin(ScrollTrigger);
-
-  document.addEventListener('DOMContentLoaded', () => {
-    // 1. SET INITIAL STATES FOR ENTRANCE
-    gsap.set('#pb-card', { y: 40, opacity: 0, scale: 0.96 });
-    gsap.set('#pb-badge', { y: -20, opacity: 0 });
-    gsap.set(['#pb-headline', '#pb-body', '#pb-trust'], { y: 20, opacity: 0 });
-    gsap.set('#pb-cta', { scale: 0.9, opacity: 0 });
-
-    ScrollTrigger.refresh();
-
-    // 2. ENTRANCE ANIMATION (VIEWPORT TRIGGER NAIK KE 85%)
-    const pbTl = gsap.timeline({
-      scrollTrigger: {
-        trigger: '#pricing-break',
-        start: 'top 85%', // Trigger ditaikkan agar animasi langsung jalan
-        once: true,
-      },
-    });
-
-    pbTl
-      .to('#pb-card', {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        duration: 0.7,
-        ease: 'back.out(1.2)',
-      })
-      .to(
-        '#pb-badge',
-        { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' },
-        '-=0.3'
-      )
-      .to(
-        '#pb-headline',
-        { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' },
-        '-=0.2'
-      )
-      .to(
-        '#pb-body',
-        { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' },
-        '-=0.2'
-      )
-      .to(
-        '#pb-trust',
-        { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' },
-        '-=0.2'
-      )
-      .to(
-        '#pb-cta',
-        { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.4)' },
-        '-=0.3'
-      );
-
-    // 3. CONTINUOUS BORDER SHIMMER ANIMATION (LOOP 360 DEGREE)
-    gsap.to('#pb-shimmer', {
-      rotate: 360,
-      duration: 6,
-      repeat: -1,
-      ease: 'linear',
-    });
-  });
-</script>
+  .animate-shimmer-spin {
+    animation: shimmerSpin 6s linear infinite;
+  }
+</style>

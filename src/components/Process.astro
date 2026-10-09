@@ -16,6 +16,7 @@ const steps = [
     subtitle: 'Tahap Orientasi',
     description:
       'Diskusi santai via WhatsApp untuk menggali tujuan bisnis Anda, gaya desain yang disukai, serta fitur utama yang wajib ada di website.',
+    delayClass: 'delay-300',
   },
   {
     number: '02',
@@ -24,6 +25,7 @@ const steps = [
     subtitle: 'Visualisasi Brand',
     description:
       'Perancangan tata letak visual modern yang disesuaikan dengan identitas brand Anda. Mengutamakan kenyamanan pengunjung dan alur konversi.',
+    delayClass: 'delay-500',
   },
   {
     number: '03',
@@ -32,6 +34,7 @@ const steps = [
     subtitle: 'Eksekusi Website',
     description:
       'Website mulai dibangun secara menyeluruh—mulai dari tampilan yang rapi di HP maupun komputer, hingga semua tombol dan formulir berfungsi dengan lancar.',
+    delayClass: 'delay-700',
   },
   {
     number: '04',
@@ -40,6 +43,7 @@ const steps = [
     subtitle: 'Siap Tayang',
     description:
       'Anda bisa mencoba langsung websitemu. Setelah semua detail dirapikan dan disesuaikan, website resmi dirilis dan siap digunakan untuk jualan.',
+    delayClass: 'delay-1000',
   },
 ];
 ---
@@ -52,7 +56,7 @@ const steps = [
   <div class="flex flex-col items-center text-center max-w-3xl mx-auto mb-16 md:mb-20">
     <div
       id="process-badge"
-      class="inline-flex items-center gap-2 mb-3 bg-yellow-300 text-slate-950 font-bold text-xs px-3.5 py-1.5 rounded-full border border-yellow-400/50 shadow-sm opacity-0"
+      class="reveal inline-flex items-center gap-2 mb-3 bg-yellow-300 text-slate-950 font-bold text-xs px-3.5 py-1.5 rounded-full border border-yellow-400/50 shadow-sm"
     >
       <Sparkles class="w-3.5 h-3.5 text-slate-950" />
       <span>HOW IT WORKS</span>
@@ -60,7 +64,7 @@ const steps = [
 
     <h2
       id="process-headline"
-      class="text-4xl sm:text-5xl md:text-6xl font-black text-slate-900 tracking-tight font-heading leading-tight mb-4 opacity-0"
+      class="reveal delay-100 text-4xl sm:text-5xl md:text-6xl font-black text-slate-900 tracking-tight font-heading leading-tight mb-4"
     >
       PROSES KERJA <br />
       <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-800 to-blue-500">
@@ -71,7 +75,7 @@ const steps = [
 
     <p
       id="process-body"
-      class="text-slate-600 font-semibold text-base md:text-lg max-w-xl opacity-0"
+      class="reveal delay-200 text-slate-600 font-semibold text-base md:text-lg max-w-xl"
     >
       Tanpa ribet. Empat langkah jelas untuk membawa ide bisnis Anda menjadi
       aset website berkinerja tinggi.
@@ -88,10 +92,9 @@ const steps = [
           <!-- GRID ROW (ZIG ZAG DESKTOP) -->
           <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
             <div
-              class={`process-card lg:col-span-7 ${
+              class={`process-card reveal ${step.delayClass} lg:col-span-7 ${
                 isEven ? 'lg:col-start-1' : 'lg:col-start-6'
-              } opacity-0`}
-              data-direction={isEven ? 'left' : 'right'}
+              }`}
             >
               <div class="group relative bg-white/80 backdrop-blur-sm border border-slate-200/80 rounded-3xl p-6 sm:p-8 hover:border-blue-500/50 hover:shadow-xl hover:shadow-blue-500/10 transition-all duration-300">
                 <div class="flex items-start gap-4 sm:gap-5">
@@ -124,19 +127,19 @@ const steps = [
 
           <!-- CONNECTOR CIRKUIT ELEKTRONIK (DESKTOP) & STRAIGHT (MOBILE) -->
           {index < steps.length - 1 && (
-            <div class="process-arrow relative w-full h-16 lg:h-20 my-1 opacity-0">
-              {/* DESKTOP CIRCUIT PATH (Lurus -> Belok Rounded 90° -> Menunjuk Kartu Bawah) */}
+            <div
+              class={`process-arrow reveal ${step.delayClass} relative w-full h-16 lg:h-20 my-1`}
+            >
+              {/* DESKTOP CIRCUIT PATH */}
               <div class="hidden lg:block w-full h-full">
                 {isEven ? (
-                  /* KARTU KIRI KE KARTU KANAN (Kiri -> Turun -> Belok Kanan ke Kartu 2) */
+                  /* KARTU KIRI KE KARTU KANAN */
                   <svg
                     class="w-full h-full overflow-visible"
                     viewBox="0 0 1000 80"
                     fill="none"
                   >
-                    <!-- Point Lingkaran Sumbu (Node) -->
                     <circle cx="200" cy="0" r="4" fill="#2563EB" />
-                    <!-- Path Jalur Siku Rounded (r=16px) -->
                     <path
                       d="M 200 0 V 32 A 16 16 0 0 0 216 48 H 784 A 16 16 0 0 1 800 64 V 72"
                       stroke="#3B82F6"
@@ -144,19 +147,16 @@ const steps = [
                       stroke-dasharray="6 6"
                       stroke-linecap="round"
                     />
-                    <!-- Kepala Panah Menunjuk Kartu Kanan -->
                     <polygon points="795,70 800,80 805,70" fill="#2563EB" />
                   </svg>
                 ) : (
-                  /* KARTU KANAN KE KARTU KIRI (Kanan -> Turun -> Belok Kiri ke Kartu 3) */
+                  /* KARTU KANAN KE KARTU KIRI */
                   <svg
                     class="w-full h-full overflow-visible"
                     viewBox="0 0 1000 80"
                     fill="none"
                   >
-                    <!-- Point Lingkaran Sumbu (Node) -->
                     <circle cx="800" cy="0" r="4" fill="#2563EB" />
-                    <!-- Path Jalur Siku Rounded (r=16px) -->
                     <path
                       d="M 800 0 V 32 A 16 16 0 0 1 784 48 H 216 A 16 16 0 0 0 200 64 V 72"
                       stroke="#3B82F6"
@@ -164,13 +164,12 @@ const steps = [
                       stroke-dasharray="6 6"
                       stroke-linecap="round"
                     />
-                    <!-- Kepala Panah Menunjuk Kartu Kiri -->
                     <polygon points="195,70 200,80 205,70" fill="#2563EB" />
                   </svg>
                 )}
               </div>
 
-              {/* MOBILE ONLY (Garis Putus-Putus Lurus ke Bawah) */}
+              {/* MOBILE ONLY */}
               <div class="lg:hidden flex flex-col items-center justify-center h-full">
                 <div class="h-10 w-0 border-r-2 border-dashed border-blue-500"></div>
                 <div class="w-0 h-0 border-l-4 border-l-transparent border-r-4 border-r-transparent border-t-8 border-t-blue-600"></div>
@@ -183,9 +182,9 @@ const steps = [
   </div>
 
   <!-- BOTTOM CTA BUTTON -->
-  <div id="process-cta" class="mt-14 flex justify-center opacity-0">
+  <div id="process-cta" class="reveal delay-1000 mt-14 flex justify-center">
     <a
-      href="https://wa.me/"
+      href="https://wa.me/628982177722"
       target="_blank"
       rel="noopener noreferrer"
       class="group relative z-10 w-full md:w-auto inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-yellow-400 text-white hover:text-slate-950 font-bold text-sm px-6 py-3.5 rounded-2xl transition-all duration-200 shrink-0 shadow-lg"
@@ -195,110 +194,3 @@ const steps = [
     </a>
   </div>
 </section>
-
-<script>
-  import { gsap } from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-  gsap.registerPlugin(ScrollTrigger);
-
-  document.addEventListener('DOMContentLoaded', () => {
-    // 1. SET INITIAL STATES
-    gsap.set('#process-badge', { y: -30, opacity: 0 });
-    gsap.set(['#process-headline', '#process-body'], { y: 50, opacity: 0 });
-    gsap.set('#process-cta', { y: 30, opacity: 0 });
-
-    const processCards = document.querySelectorAll('.process-card');
-    processCards.forEach((card) => {
-      const dir = card.getAttribute('data-direction');
-      const xOffset = dir === 'left' ? -100 : 100;
-      gsap.set(card, { x: xOffset, opacity: 0, scale: 0.95 });
-    });
-
-    const arrows = document.querySelectorAll('.process-arrow');
-    gsap.set(arrows, { opacity: 0, scaleY: 0, transformOrigin: 'top center' });
-
-    ScrollTrigger.refresh();
-
-    // 2. HEADER ANIMATION (RUN 1X)
-    const headerTl = gsap.timeline({
-      scrollTrigger: {
-        trigger: '#process',
-        start: 'top 65%',
-        once: true,
-      },
-    });
-
-    headerTl
-      .to('#process-badge', {
-        opacity: 1,
-        y: 0,
-        duration: 0.5,
-        ease: 'power2.out',
-      })
-      .to(
-        '#process-headline',
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-          ease: 'back.out(1.4)',
-        },
-        '-=0.2'
-      )
-      .to(
-        '#process-body',
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.5,
-          ease: 'power2.out',
-        },
-        '-=0.3'
-      );
-
-    // 3. CARDS SLIDE KIRI/KANAN & SIRKUIT LINE ANIMATION (RUN 1X)
-    processCards.forEach((card, index) => {
-      gsap.to(card, {
-        scrollTrigger: {
-          trigger: card,
-          start: 'top 70%',
-          once: true,
-        },
-        x: 0,
-        opacity: 1,
-        scale: 1,
-        duration: 0.8,
-        ease: 'back.out(1.3)',
-      });
-
-      if (arrows[index]) {
-        gsap.to(arrows[index], {
-          scrollTrigger: {
-            trigger: card,
-            start: 'top 60%',
-            once: true,
-          },
-          opacity: 1,
-          scaleY: 1,
-          duration: 0.6,
-          delay: 0.15,
-          ease: 'power2.out',
-        });
-      }
-    });
-
-    // 4. CTA BUTTON ANIMATION (RUN 1X)
-    gsap.to('#process-cta', {
-      scrollTrigger: {
-        trigger: '#process-cta',
-        start: 'top 85%',
-        once: true,
-      },
-      opacity: 1,
-      y: 0,
-      duration: 0.6,
-      ease: 'power2.out',
-    });
-  });
-</script>

@@ -11,6 +11,7 @@ const socialLinks = [
     type: 'whatsapp',
     color: 'hover:border-emerald-500/50 hover:shadow-emerald-500/10',
     iconBg: 'bg-emerald-50 text-emerald-600 border-emerald-100',
+    delayClass: 'delay-300',
   },
   {
     id: 'social-ig',
@@ -21,6 +22,7 @@ const socialLinks = [
     type: 'instagram',
     color: 'hover:border-pink-500/50 hover:shadow-pink-500/10',
     iconBg: 'bg-pink-50 text-pink-600 border-pink-100',
+    delayClass: 'delay-500',
   },
   {
     id: 'social-fb',
@@ -31,6 +33,7 @@ const socialLinks = [
     type: 'facebook',
     color: 'hover:border-blue-500/50 hover:shadow-blue-500/10',
     iconBg: 'bg-blue-50 text-blue-600 border-blue-100',
+    delayClass: 'delay-700',
   },
 ];
 ---
@@ -44,7 +47,7 @@ const socialLinks = [
     <div class="lg:col-span-5 flex flex-col items-start">
       <div
         id="contact-badge"
-        class="inline-flex items-center gap-2 mb-3 bg-yellow-300 text-slate-950 font-bold text-xs px-3.5 py-1.5 rounded-full border border-yellow-400/50 shadow-sm opacity-0"
+        class="reveal inline-flex items-center gap-2 mb-3 bg-yellow-300 text-slate-950 font-bold text-xs px-3.5 py-1.5 rounded-full border border-yellow-400/50 shadow-sm"
       >
         <Sparkles class="w-3.5 h-3.5 text-slate-950" />
         <span>START A PROJECT</span>
@@ -52,7 +55,7 @@ const socialLinks = [
 
       <h2
         id="contact-heading"
-        class="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight font-heading leading-tight mb-6 opacity-0"
+        class="reveal delay-100 text-4xl sm:text-5xl font-black text-slate-900 tracking-tight font-heading leading-tight mb-6"
       >
         MARI BUAT <br />
         <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-800 to-blue-500">
@@ -63,7 +66,7 @@ const socialLinks = [
 
       <p
         id="contact-desc"
-        class="text-slate-600 font-semibold text-base sm:text-lg leading-relaxed mb-8 opacity-0"
+        class="reveal delay-200 text-slate-600 font-semibold text-base sm:text-lg leading-relaxed mb-8"
       >
         Punya pertanyaan atau ingin diskusi awal? Hubungi kami lewat platform
         favorit Anda atau isi form tiket proyek.
@@ -78,7 +81,7 @@ const socialLinks = [
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
-              class={`contact-social-card group bg-white/80 backdrop-blur-sm border border-slate-200/80 rounded-2xl p-4 sm:p-5 flex items-center justify-between transition-all duration-300 shadow-sm opacity-0 ${item.color}`}
+              class={`contact-social-card reveal ${item.delayClass} group bg-white/80 backdrop-blur-sm border border-slate-200/80 rounded-2xl p-4 sm:p-5 flex items-center justify-between transition-all duration-300 shadow-sm ${item.color}`}
             >
               <div class="flex items-center gap-4">
                 <div
@@ -130,7 +133,7 @@ const socialLinks = [
     <div class="lg:col-span-7">
       <div
         id="contact-form-card"
-        class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 md:p-10 border border-slate-800 shadow-2xl relative overflow-hidden opacity-0"
+        class="reveal delay-300 bg-slate-900 text-white rounded-3xl p-6 sm:p-8 md:p-10 border border-slate-800 shadow-2xl relative overflow-hidden"
       >
         <div class="flex items-center justify-between gap-4 mb-6 border-b border-slate-800 pb-5">
           <div>
@@ -284,69 +287,9 @@ const socialLinks = [
   </div>
 </section>
 
-<!-- GSAP INDIVIDUAL SCROLLTRIGGER SCRIPT -->
+<!-- VANILLA JS FORM HANDLER -->
 <script>
-  import { gsap } from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-  gsap.registerPlugin(ScrollTrigger);
-
   document.addEventListener('DOMContentLoaded', () => {
-    // Set Initial Hidden States
-    gsap.set(['#contact-badge', '#contact-heading', '#contact-desc'], {
-      y: 30,
-      opacity: 0,
-    });
-    gsap.set('.contact-social-card', { y: 35, opacity: 0 });
-    gsap.set('#contact-form-card', { y: 40, opacity: 0, scale: 0.96 });
-
-    ScrollTrigger.refresh();
-
-    // 1. HEADER SECTION ANIMATION
-    gsap.to(['#contact-badge', '#contact-heading', '#contact-desc'], {
-      y: 0,
-      opacity: 1,
-      duration: 0.5,
-      stagger: 0.12,
-      ease: 'power2.out',
-      scrollTrigger: {
-        trigger: '#contact-heading',
-        start: 'top 85%',
-        once: true,
-      },
-    });
-
-    // 2. INDIVIDUAL SOCIAL CARD ANIMATIONS (WA, IG, FB)
-    const socialCards = document.querySelectorAll('.contact-social-card');
-    socialCards.forEach((card) => {
-      gsap.to(card, {
-        y: 0,
-        opacity: 1,
-        duration: 0.5,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: card,
-          start: 'top 85%',
-          once: true,
-        },
-      });
-    });
-
-    // 3. RIGHT FORM CARD INDIVIDUAL ANIMATION
-    gsap.to('#contact-form-card', {
-      y: 0,
-      opacity: 1,
-      scale: 1,
-      duration: 0.6,
-      ease: 'back.out(1.1)',
-      scrollTrigger: {
-        trigger: '#contact-form-card',
-        start: 'top 80%',
-        once: true,
-      },
-    });
-
-    // 4. WHATSAPP FORM HANDLER
     const form = document.getElementById(
       'project-ticket-form'
     ) as HTMLFormElement;

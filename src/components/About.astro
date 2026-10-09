@@ -6,11 +6,13 @@ const pillars = [
     icon: Target,
     title: 'Fokus Konversi Bisnis',
     desc: 'Website dibentuk bukan cuma buat pajangan, tapi dirancang agar calon klien mudah menghubungi Anda.',
+    delayClass: 'delay-300',
   },
   {
     icon: ShieldCheck,
     title: 'Transparan & Tanpa Hidden Fee',
     desc: 'Semua biaya dan kustomisasi dibahas tuntas di awal tanpa kejutan tagihan rahasia.',
+    delayClass: 'delay-500',
   },
 ];
 ---
@@ -25,7 +27,7 @@ const pillars = [
       <!-- Main Text Card -->
       <div
         id="about-text-card"
-        class="bg-white/80 backdrop-blur-md border border-slate-200/80 rounded-3xl p-6 sm:p-8 space-y-4 shadow-sm opacity-0"
+        class="reveal delay-200 bg-white/80 backdrop-blur-md border border-slate-200/80 rounded-3xl p-6 sm:p-8 space-y-4 shadow-sm"
       >
         <h3 class="text-xl sm:text-2xl font-black text-slate-900 font-heading">
           Aset Digital Terbaik Dimulai Dari Fondasi Yang Tepat.
@@ -47,7 +49,9 @@ const pillars = [
         {pillars.map((item) => {
           const IconComp = item.icon;
           return (
-            <div class="about-pillar-item bg-white/80 backdrop-blur-md border border-slate-200/80 rounded-2xl p-5 hover:border-blue-500/50 hover:shadow-md transition-all duration-300 opacity-0">
+            <div
+              class={`about-pillar-item reveal ${item.delayClass} bg-white/80 backdrop-blur-md border border-slate-200/80 rounded-2xl p-5 hover:border-blue-500/50 hover:shadow-md transition-all duration-300`}
+            >
               <div class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 mb-3">
                 <IconComp class="w-5 h-5" />
               </div>
@@ -63,7 +67,10 @@ const pillars = [
       </div>
 
       <!-- Small Callout -->
-      <div id="about-callout" class="flex items-center gap-3 pt-2 opacity-0">
+      <div
+        id="about-callout"
+        class="reveal delay-700 flex items-center gap-3 pt-2"
+      >
         <div class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse shrink-0"></div>
         <span class="text-xs sm:text-sm font-bold text-slate-700">
           Menerima project landing page & company profile baru bulan ini.
@@ -75,14 +82,14 @@ const pillars = [
     <div class="lg:col-span-5 flex flex-col items-start order-1 lg:order-2">
       <div
         id="about-badge"
-        class="inline-flex items-center gap-2 text-blue-600 font-bold text-xs tracking-widest uppercase mb-4 opacity-0"
+        class="reveal inline-flex items-center gap-2 text-blue-600 font-bold text-xs tracking-widest uppercase mb-4"
       >
         <span>ABOUT STUDION WEB</span>
       </div>
 
       <h2
         id="about-heading"
-        class="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight font-heading leading-tight mb-6 opacity-0"
+        class="reveal delay-100 text-4xl sm:text-5xl font-black text-slate-900 tracking-tight font-heading leading-tight mb-6"
       >
         SOLUSI SIMPEL <br />
         <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-800 to-blue-500">
@@ -93,7 +100,7 @@ const pillars = [
 
       <p
         id="about-desc"
-        class="text-slate-600 font-semibold text-base sm:text-lg leading-relaxed mb-8 opacity-0"
+        class="reveal delay-200 text-slate-600 font-semibold text-base sm:text-lg leading-relaxed mb-8"
       >
         Kami hadir untuk memotong alur rumit pembuatan website. Pendekatan kami
         personal, langsung ke poin, dan berfokus penuh pada hasil akhir bisnis
@@ -103,7 +110,7 @@ const pillars = [
       <!-- Highlight Stat Box -->
       <div
         id="about-stat-box"
-        class="w-full bg-slate-900 text-white rounded-3xl p-6 sm:p-7 border border-slate-800 shadow-xl relative overflow-hidden group opacity-0"
+        class="reveal delay-300 w-full bg-slate-900 text-white rounded-3xl p-6 sm:p-7 border border-slate-800 shadow-xl relative overflow-hidden group"
       >
         <div class="pointer-events-none absolute -inset-y-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/10 to-transparent transition-all duration-1000 ease-out -translate-x-full group-hover:translate-x-[400%]"></div>
 
@@ -124,94 +131,3 @@ const pillars = [
     </div>
   </div>
 </section>
-
-<script>
-  import { gsap } from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-  gsap.registerPlugin(ScrollTrigger);
-
-  document.addEventListener('DOMContentLoaded', () => {
-    // 1. SET INITIAL STATES PER ELEMEN
-    gsap.set(['#about-badge', '#about-heading', '#about-desc'], {
-      y: 35,
-      opacity: 0,
-    });
-    gsap.set('#about-stat-box', { y: 40, opacity: 0, scale: 0.95 });
-    gsap.set('#about-text-card', { y: 40, opacity: 0 });
-    gsap.set('.about-pillar-item', { y: 30, opacity: 0 });
-    gsap.set('#about-callout', { opacity: 0, y: 20 });
-
-    ScrollTrigger.refresh();
-
-    // 2. TRIGGER INDIVIDUAL UNTUK TIAP KOMPONEN SAAT MASUK VIEWPORT
-
-    // A. Header Group (Badge, Heading, Desc)
-    gsap.to(['#about-badge', '#about-heading', '#about-desc'], {
-      opacity: 1,
-      y: 0,
-      duration: 0.6,
-      stagger: 0.15,
-      ease: 'power2.out',
-      scrollTrigger: {
-        trigger: '#about-badge',
-        start: 'top 85%',
-        once: true,
-      },
-    });
-
-    // B. Stat Box
-    gsap.to('#about-stat-box', {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      duration: 0.6,
-      ease: 'back.out(1.2)',
-      scrollTrigger: {
-        trigger: '#about-stat-box',
-        start: 'top 85%',
-        once: true,
-      },
-    });
-
-    // C. Narrative Text Card
-    gsap.to('#about-text-card', {
-      opacity: 1,
-      y: 0,
-      duration: 0.6,
-      ease: 'power2.out',
-      scrollTrigger: {
-        trigger: '#about-text-card',
-        start: 'top 85%',
-        once: true,
-      },
-    });
-
-    // D. Core Value Pillars (Stagger per item)
-    gsap.to('.about-pillar-item', {
-      opacity: 1,
-      y: 0,
-      duration: 0.5,
-      stagger: 0.15,
-      ease: 'power2.out',
-      scrollTrigger: {
-        trigger: '#about-pillars',
-        start: 'top 85%',
-        once: true,
-      },
-    });
-
-    // E. Callout Banner
-    gsap.to('#about-callout', {
-      opacity: 1,
-      y: 0,
-      duration: 0.5,
-      ease: 'power2.out',
-      scrollTrigger: {
-        trigger: '#about-callout',
-        start: 'top 90%',
-        once: true,
-      },
-    });
-  });
-</script>

@@ -1,4 +1,4 @@
-// src/scripts/animations.js
+// src/script/animation.js
 
 const animateCounter = (el) => {
   const target = parseFloat(el.getAttribute('data-target') || '0');
@@ -31,16 +31,17 @@ const animateCounter = (el) => {
   requestAnimationFrame(step);
 };
 
-export const initScrollAnimations = () => {
-  const observerOptions = {
-    root: null,
-    rootMargin: '0px 0px -150px 0px',
-    threshold: 0.15,
-  };
+let masterObserver = null;
+const observedTargets = new WeakSet();
 
-  const masterObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
+const getObserver = () => {
+  if (masterObserver) return masterObserver;
+
+  masterObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
         const targetEl = entry.target;
 
         if (
@@ -52,6 +53,7 @@ export const initScrollAnimations = () => {
         }
 
         const counters = targetEl.querySelectorAll('.counter');
+
         if (targetEl.classList.contains('counter')) {
           if (!targetEl.classList.contains('counted')) {
             animateCounter(targetEl);
@@ -67,23 +69,42 @@ export const initScrollAnimations = () => {
         }
 
         observer.unobserve(targetEl);
-      }
-    });
-  }, observerOptions);
+      });
+    },
+    {
+      root: null,
+      rootMargin: '0px 0px -120px 0px',
+      threshold: 0.15,
+    }
+  );
 
-  // PERBAIKAN DI SINI: Abaikan semua elemen yang punya class .hero-reveal
+  return masterObserver;
+};
+
+export const initScrollAnimations = () => {
+  const observer = getObserver();
+
   const targets = document.querySelectorAll(
     '.reveal:not(.hero-reveal), .reveal-left:not(.hero-reveal), .reveal-right:not(.hero-reveal), .reveal-scale:not(.hero-reveal), .counter'
   );
-  targets.forEach((target) => masterObserver.observe(target));
+
+  targets.forEach((target) => {
+    if (observedTargets.has(target)) return;
+    observedTargets.add(target);
+
+    if (target.classList.contains('active')) return;
+    observer.observe(target);
+  });
 };
 
 if (typeof window !== 'undefined') {
+  const start = () => initScrollAnimations();
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initScrollAnimations);
+    document.addEventListener('DOMContentLoaded', start, { once: true });
   } else {
-    initScrollAnimations();
+    start();
   }
 
-  document.addEventListener('astro:page-load', initScrollAnimations);
+  document.addEventListener('astro:page-load', start);
 }

@@ -153,6 +153,22 @@ const wordWeb = 'WEB'.split('');
   import { gsap } from 'gsap';
 
   document.addEventListener('DOMContentLoaded', () => {
+    const revealHero = () => {
+      requestAnimationFrame(() => {
+        document.querySelectorAll('.hero-reveal').forEach((el) => {
+          el.classList.add('active');
+        });
+      });
+    };
+
+    // Preloader dilewati jika pengguna memilih mengurangi animasi
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.getElementById('loader-overlay')?.remove();
+      document.body.classList.remove('is-loading');
+      revealHero();
+      return;
+    }
+
     document.body.classList.add('is-loading');
 
     const mainTl = gsap.timeline({
@@ -160,11 +176,7 @@ const wordWeb = 'WEB'.split('');
         document.body.classList.remove('is-loading');
 
         // Pemicu animasi Hero tepat saat overlay selesai naik ke atas
-        requestAnimationFrame(() => {
-          document.querySelectorAll('.hero-reveal').forEach((el) => {
-            el.classList.add('active');
-          });
-        });
+        revealHero();
       },
     });
 

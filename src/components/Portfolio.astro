@@ -1,68 +1,14 @@
 ---
-import { ArrowUpRight, Sparkles, Eye } from '@lucide/astro';
+import { Image } from 'astro:assets';
+import { ArrowUpRight, Sparkles, MessageCircle } from '@lucide/astro';
+import { projects, type Project } from '../data/projects';
 
-const projects = [
-  {
-    id: 'medivoy',
-    title: 'Medivoy',
-    category: 'Klinik Kesehatan',
-    problem: 'Reservasi Pasien Manual & Lambat',
-    solution: 'Sistem Jadwal & Janji Temu Digital',
-    description:
-      'Transformasi platform digital klinik kesehatan dengan sistem reservasi antrean interaktif. Menghadirkan akses informasi dokter yang cepat dan meningkatkan kehadiran pasien secara signifikan.',
-    image:
-      'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=80',
-    slug: '/portfolio/medivoy',
-  },
-  {
-    id: 'rosenufa-florist',
-    title: 'Rosenufa Florist',
-    category: 'Florist',
-    problem: 'Katalog Gambar Berantakan',
-    solution: 'Katalog Visual Rapi & Terstruktur',
-    description:
-      'Menata etalase produk buket agar pelanggan dapat memilih jenis bunga berdasarkan acara dengan mudah.',
-    image:
-      'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80',
-    slug: '/portfolio/rosenufa-florist',
-  },
-  {
-    id: 'dearme-petals',
-    title: 'Dearme Petals',
-    category: 'Florist',
-    problem: 'Terbatas di Format Linktree',
-    solution: 'Website Brand Eksklusif',
-    description:
-      'Upgrade dari sekadar link bio sederhana menjadi website utuh yang meningkatkan citra brand buket bunga.',
-    image:
-      'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80',
-    slug: '/portfolio/dearme-petals',
-  },
-  {
-    id: 'kembara-nusantara',
-    title: 'Kembara Nusantara',
-    category: 'Travel Agency',
-    problem: 'Info Paket Wisata Tercecer',
-    solution: 'Bento Grid Itinerary Rapi',
-    description:
-      'Menyusun paket tur wisata secara terstruktur agar calon wisatawan siap melakukan reservasi.',
-    image:
-      'https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=80',
-    slug: '/portfolio/kembara-nusantara',
-  },
-  {
-    id: 'ruang-reka-studio',
-    title: 'Ruang Reka Studio',
-    category: 'Interior Design',
-    problem: 'Foto Hasil Proyek Lambat Memuat',
-    solution: 'Galeri High-Res Super Ringan',
-    description:
-      'Memamerkan portofolio desain interior mewah dengan transisi halus tanpa memberatkan browser.',
-    image:
-      'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80',
-    slug: '/portfolio/ruang-reka-studio',
-  },
-];
+const waLink = (project: Project) =>
+  `https://wa.me/628982177722?text=${encodeURIComponent(
+    `Halo Studion Web, saya lihat proyek ${project.title} (${project.category}) di portfolio. Saya mau buat website serupa untuk bisnis saya.`
+  )}`;
+
+const firstProject = projects[0];
 ---
 
 <section
@@ -115,7 +61,7 @@ const projects = [
         <div class="absolute -top-12 -right-12 w-40 h-40 bg-blue-600/20 rounded-full blur-2xl pointer-events-none"></div>
 
         <!-- MASK CONTAINER -->
-        <div class="relative overflow-hidden min-h-[380px] flex flex-col justify-between">
+        <div class="relative overflow-hidden min-h-[400px] flex flex-col justify-between">
           <div
             id="project-info-container"
             class="relative z-10 w-full transition-opacity duration-300"
@@ -126,7 +72,7 @@ const projects = [
                 id="info-category"
                 class="bg-blue-600 text-white font-bold text-xs uppercase px-3.5 py-1 rounded-full"
               >
-                {projects[0].category}
+                {firstProject.category}
               </span>
             </div>
 
@@ -135,7 +81,7 @@ const projects = [
               id="info-title"
               class="text-3xl sm:text-4xl font-black font-heading text-white mb-4"
             >
-              {projects[0].title}
+              {firstProject.title}
             </h3>
 
             <!-- Description -->
@@ -143,60 +89,67 @@ const projects = [
               id="info-description"
               class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6 min-h-[72px]"
             >
-              {projects[0].description}
+              {firstProject.description}
             </p>
 
             <!-- Problem & Solution -->
             <div class="space-y-2.5 mb-8">
               <div class="flex items-start gap-2 text-xs sm:text-sm font-medium text-slate-300 bg-slate-800/90 p-3 rounded-xl border border-slate-700/60">
                 <span class="text-yellow-400 font-bold shrink-0">Problem:</span>
-                <span id="info-problem">{projects[0].problem}</span>
+                <span id="info-problem">{firstProject.problem}</span>
               </div>
               <div class="flex items-start gap-2 text-xs sm:text-sm font-medium text-slate-300 bg-slate-800/90 p-3 rounded-xl border border-slate-700/60">
                 <span class="text-blue-400 font-bold shrink-0">Solution:</span>
-                <span id="info-solution">{projects[0].solution}</span>
+                <span id="info-solution">{firstProject.solution}</span>
               </div>
             </div>
 
-            <!-- CTA Dynamic Link -->
+            <!-- Dynamic CTA -->
             <a
               id="info-link"
-              href={projects[0].slug}
+              href={waLink(firstProject)}
+              target="_blank"
+              rel="noopener noreferrer"
               class="inline-flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-black text-sm px-6 py-3.5 rounded-xl shadow-md transition-all duration-300 w-full"
             >
-              <Eye class="w-4 h-4" />
-              <span>Lihat Detail Proyek</span>
+              <MessageCircle class="w-4 h-4" />
+              <span>Buat Website Serupa</span>
             </a>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- RIGHT PANEL: THUMBNAILS LIST -->
-    <div class="lg:col-span-7 space-y-12 sm:space-y-16">
+    <!-- RIGHT PANEL: PROJECT CARDS -->
+    <div class="lg:col-span-7 space-y-10 sm:space-y-12">
       {projects.map((project, index) => (
-        <div
-          class="project-card reveal delay-200 group relative bg-white border border-slate-200/80 rounded-3xl p-4 sm:p-5 shadow-sm hover:shadow-xl transition-all duration-500"
+        <article
+          class="project-card reveal group relative bg-white border border-slate-200/80 rounded-3xl p-4 sm:p-5 shadow-sm hover:shadow-xl transition-all duration-500"
           data-index={index}
           data-title={project.title}
           data-category={project.category}
           data-description={project.description}
           data-problem={project.problem}
           data-solution={project.solution}
-          data-slug={project.slug}
+          data-wa={waLink(project)}
         >
           <!-- Image Box -->
-          <div class="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-slate-100">
-            <img
+          <div class="relative aspect-[36/19] w-full overflow-hidden rounded-2xl bg-slate-100">
+            <Image
               src={project.image}
-              alt={project.title}
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+              alt={project.alt}
+              width={1440}
+              height={760}
+              format="webp"
+              quality={82}
               loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
             />
-            <div class="absolute inset-0 bg-slate-950/10 group-hover:bg-transparent transition-colors duration-300"></div>
+            <div class="absolute inset-0 bg-slate-950/5 group-hover:bg-transparent transition-colors duration-300"></div>
           </div>
 
-          <!-- Mobile Only Text Details -->
+          <!-- Mobile / Tablet Text Details -->
           <div class="mt-4 lg:hidden space-y-3 p-2">
             <span class="inline-block bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full">
               {project.category}
@@ -204,18 +157,32 @@ const projects = [
             <h4 class="text-2xl font-black text-slate-900 font-heading">
               {project.title}
             </h4>
-            <p class="text-slate-600 text-xs sm:text-sm">
+            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
               {project.description}
             </p>
+
+            <div class="space-y-2 pt-1">
+              <div class="flex items-start gap-2 text-xs font-medium text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                <span class="text-yellow-600 font-bold shrink-0">Problem:</span>
+                <span>{project.problem}</span>
+              </div>
+              <div class="flex items-start gap-2 text-xs font-medium text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                <span class="text-blue-600 font-bold shrink-0">Solution:</span>
+                <span>{project.solution}</span>
+              </div>
+            </div>
+
             <a
-              href={project.slug}
+              href={waLink(project)}
+              target="_blank"
+              rel="noopener noreferrer"
               class="inline-flex items-center justify-center gap-2 w-full border border-slate-300 text-slate-800 font-bold text-xs py-3 rounded-xl hover:bg-slate-900 hover:text-white transition-all"
             >
-              <span>Lihat Detail Proyek</span>
+              <span>Buat Website Serupa</span>
               <ArrowUpRight class="w-4 h-4 text-yellow-500" />
             </a>
           </div>
-        </div>
+        </article>
       ))}
     </div>
   </div>
@@ -234,9 +201,9 @@ const projects = [
   </div>
 </section>
 
-<!-- INTERSECTION OBSERVER SCRIPT UNTUK STICKY PANEL UPDATE -->
+<!-- STICKY PANEL SYNC -->
 <script>
-  document.addEventListener('DOMContentLoaded', () => {
+  const initProjectShowcase = () => {
     const projectCards = document.querySelectorAll('.project-card');
     const container = document.getElementById('project-info-container');
     const infoCategory = document.getElementById('info-category');
@@ -248,48 +215,68 @@ const projects = [
       'info-link'
     ) as HTMLAnchorElement | null;
 
-    let currentIndex = -1;
+    if (!container || projectCards.length === 0) return;
 
-    const observerOptions = {
-      root: null,
-      rootMargin: '-30% 0px -30% 0px',
-      threshold: 0.2,
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    let currentIndex = -1;
+    let fadeTimer: number | undefined;
+
+    const applyPanelContent = (card: Element) => {
+      if (infoCategory)
+        infoCategory.textContent = card.getAttribute('data-category');
+      if (infoTitle) infoTitle.textContent = card.getAttribute('data-title');
+      if (infoDescription)
+        infoDescription.textContent = card.getAttribute('data-description');
+      if (infoProblem)
+        infoProblem.textContent = card.getAttribute('data-problem');
+      if (infoSolution)
+        infoSolution.textContent = card.getAttribute('data-solution');
+      if (infoLink) infoLink.href = card.getAttribute('data-wa') || '#';
     };
 
     const updatePanel = (card: Element) => {
       const index = parseInt(card.getAttribute('data-index') || '0', 10);
-      if (index === currentIndex || !container) return;
+      if (index === currentIndex) return;
 
       currentIndex = index;
 
-      // Soft Fade Out
+      if (reduceMotion) {
+        applyPanelContent(card);
+        return;
+      }
+
+      window.clearTimeout(fadeTimer);
       container.style.opacity = '0';
 
-      setTimeout(() => {
-        if (infoCategory)
-          infoCategory.textContent = card.getAttribute('data-category');
-        if (infoTitle) infoTitle.textContent = card.getAttribute('data-title');
-        if (infoDescription)
-          infoDescription.textContent = card.getAttribute('data-description');
-        if (infoProblem)
-          infoProblem.textContent = card.getAttribute('data-problem');
-        if (infoSolution)
-          infoSolution.textContent = card.getAttribute('data-solution');
-        if (infoLink) infoLink.href = card.getAttribute('data-slug') || '#';
-
-        // Soft Fade In
+      fadeTimer = window.setTimeout(() => {
+        applyPanelContent(card);
         container.style.opacity = '1';
       }, 150);
     };
 
-    const cardObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          updatePanel(entry.target);
-        }
-      });
-    }, observerOptions);
+    const cardObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) updatePanel(entry.target);
+        });
+      },
+      {
+        root: null,
+        rootMargin: '-32% 0px -32% 0px',
+        threshold: 0.1,
+      }
+    );
 
     projectCards.forEach((card) => cardObserver.observe(card));
-  });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initProjectShowcase, {
+      once: true,
+    });
+  } else {
+    initProjectShowcase();
+  }
 </script>

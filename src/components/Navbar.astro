@@ -2,11 +2,12 @@
 import { MessageSquare, ArrowUpRight, Menu, X } from '@lucide/astro';
 
 const navLinks = [
-  { name: 'Portofolio', href: '#portfolio' },
-  { name: 'Layanan', href: '#services' },
-  { name: 'Proses', href: '#process' },
-  { name: 'Tentang', href: '#about' },
-  { name: 'Kontak', href: '#contact' },
+  { name: 'Portofolio', href: '/#portfolio' },
+  { name: 'Layanan', href: '/#services' },
+  { name: 'Proses', href: '/#process' },
+  { name: 'Harga', href: '/pricing' },
+  { name: 'Tentang', href: '/#about' },
+  { name: 'Kontak', href: '/#contact' },
 ];
 ---
 
@@ -58,6 +59,8 @@ const navLinks = [
       id="mobile-menu-btn"
       class="md:hidden text-slate-800 hover:text-blue-600 p-1 focus:outline-none cursor-pointer"
       aria-label="Toggle Navigation Menu"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
     >
       <Menu id="menu-icon-open" class="w-6 h-6" />
       <X id="menu-icon-close" class="w-6 h-6 hidden" />
@@ -105,48 +108,69 @@ const navLinks = [
   const iconClose = document.getElementById('menu-icon-close');
   const mobileLinks = document.querySelectorAll('.mobile-link');
 
-  window.addEventListener('scroll', () => {
-    const heroHeight = hero ? hero.offsetHeight : 600;
-    const triggerPoint = heroHeight * 0.5;
+  const showHeader = () => {
+    header?.classList.remove(
+      '-translate-y-full',
+      'opacity-0',
+      'pointer-events-none'
+    );
+    header?.classList.add(
+      'translate-y-0',
+      'opacity-100',
+      'pointer-events-auto'
+    );
+  };
 
-    if (window.scrollY > triggerPoint) {
-      header?.classList.remove(
-        '-translate-y-full',
-        'opacity-0',
-        'pointer-events-none'
-      );
-      header?.classList.add(
-        'translate-y-0',
-        'opacity-100',
-        'pointer-events-auto'
-      );
-    } else {
-      header?.classList.add(
-        '-translate-y-full',
-        'opacity-0',
-        'pointer-events-none'
-      );
-      header?.classList.remove(
-        'translate-y-0',
-        'opacity-100',
-        'pointer-events-auto'
-      );
+  const hideHeader = () => {
+    header?.classList.add(
+      '-translate-y-full',
+      'opacity-0',
+      'pointer-events-none'
+    );
+    header?.classList.remove(
+      'translate-y-0',
+      'opacity-100',
+      'pointer-events-auto'
+    );
+  };
+
+  const updateHeader = () => {
+    // Halaman tanpa hero (mis. /pricing) langsung menampilkan navbar
+    if (!hero) {
+      showHeader();
+      return;
     }
-  });
+
+    if (window.scrollY > hero.offsetHeight * 0.5) {
+      showHeader();
+    } else {
+      hideHeader();
+    }
+  };
+
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
+
+  const closeMobileMenu = () => {
+    mobileMenu?.classList.add('hidden');
+    mobileMenu?.classList.remove('flex');
+    iconOpen?.classList.remove('hidden');
+    iconClose?.classList.add('hidden');
+    menuBtn?.setAttribute('aria-expanded', 'false');
+  };
 
   menuBtn?.addEventListener('click', () => {
     mobileMenu?.classList.toggle('hidden');
     mobileMenu?.classList.toggle('flex');
     iconOpen?.classList.toggle('hidden');
     iconClose?.classList.toggle('hidden');
+    menuBtn?.setAttribute(
+      'aria-expanded',
+      mobileMenu?.classList.contains('flex') ? 'true' : 'false'
+    );
   });
 
   mobileLinks.forEach((link) => {
-    link.addEventListener('click', () => {
-      mobileMenu?.classList.add('hidden');
-      mobileMenu?.classList.remove('flex');
-      iconOpen?.classList.remove('hidden');
-      iconClose?.classList.add('hidden');
-    });
+    link.addEventListener('click', closeMobileMenu);
   });
 </script>

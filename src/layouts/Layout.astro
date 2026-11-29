@@ -14,7 +14,7 @@ const {
 ---
 
 <!doctype html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -29,6 +29,21 @@ const {
       href="https://fonts.googleapis.com/css2?family=Momo+Trust+Display&family=Tilt+Neon&display=swap"
       rel="stylesheet"
     />
+
+    <noscript>
+      <style>
+        #loader-overlay {
+          display: none !important;
+        }
+        .reveal,
+        .reveal-left,
+        .reveal-right,
+        .reveal-scale {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
   </head>
   <body class="bg-[#f1f5f9] text-slate-900 antialiased selection:bg-yellow-400 selection:text-slate-950 min-h-screen flex flex-col relative">
     <!-- Light Grid Background -->
@@ -46,18 +61,25 @@ const {
       import '../script/animation.js';
       import Lenis from 'lenis';
 
-      // Inisialisasi Lenis tanpa ketergantungan ke GSAP
-      const lenis = new Lenis({
-        duration: 1.2,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      });
+      // Hormati preferensi pengguna yang mematikan animasi
+      const reduceMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches;
 
-      function raf(time: number) {
-        lenis.raf(time);
+      if (!reduceMotion) {
+        const lenis = new Lenis({
+          duration: 1.1,
+          anchors: true,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        });
+
+        function raf(time: number) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+
         requestAnimationFrame(raf);
       }
-
-      requestAnimationFrame(raf);
     </script>
   </body>
 </html>

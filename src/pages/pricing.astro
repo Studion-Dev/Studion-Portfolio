@@ -1,137 +1,47 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import { Check, X, Sparkles, Zap, ArrowRight, HelpCircle } from '@lucide/astro';
-
-const pricingPlans = [
-  {
-    name: 'Starter',
-    badge: 'Kebutuhan Dasar',
-    price: 'Rp 1.200.000',
-    period: 'sekali bayar',
-    desc: 'Solusi hemat untuk kebutuhan profil bisnis dasar yang simpel dan cepat tayang.',
-    isPopular: false,
-    features: [
-      { text: 'Custom Domain (.com / .id)', included: true },
-      { text: 'Cloud Hosting (Shared)', included: true },
-      { text: '3 Halaman Website', included: true },
-      { text: 'SSL & Keamanan Website', included: true },
-      { text: 'Responsive Design (HP & Desktop)', included: true },
-      { text: 'WhatsApp Direct CTA', included: true },
-      { text: '2x Revisi Layout & Konten', included: true },
-      { text: 'Garansi Maintenance 10 Hari', included: true },
-      { text: 'Penulisan Copywriting Persuasif', included: false },
-      { text: 'Basic SEO & Google Search Console', included: false },
-      { text: 'Form Booking Otomatis ke WA', included: false },
-    ],
-    ctaText: 'Pilih Starter',
-    href: 'https://wa.me/628982177722?text=Halo%20Studion%20Web,%20saya%20tertarik%20dengan%20paket%20Starter',
-  },
-  {
-    name: 'Professional',
-    badge: 'Best Value',
-    price: 'Rp 1.800.000',
-    period: 'sekali bayar',
-    desc: 'Pilihan paling ideal untuk membangun kepercayaan brand dengan visual custom dan copywriting tepat.',
-    isPopular: true,
-    features: [
-      { text: 'Custom Domain (.com / .id)', included: true },
-      { text: 'Cloud Hosting (Dedicated/Fast)', included: true },
-      { text: '5 Halaman Website', included: true },
-      { text: 'SSL & Keamanan Website', included: true },
-      { text: 'Responsive Design (HP & Desktop)', included: true },
-      { text: 'WhatsApp Direct CTA', included: true },
-      { text: '3x Revisi Layout & Konten', included: true },
-      { text: 'Garansi Maintenance 20 Hari', included: true },
-      { text: 'Custom Design sesuai Branding', included: true },
-      { text: 'Penulisan Copywriting Persuasif', included: true },
-      { text: 'Basic SEO & Google Search Console', included: false },
-      { text: 'Form Booking Otomatis ke WA', included: false },
-    ],
-    ctaText: 'Pilih Professional',
-    href: 'https://wa.me/628982177722?text=Halo%20Studion%20Web,%20saya%20tertarik%20dengan%20paket%20Professional',
-  },
-  {
-    name: 'Premium',
-    badge: 'Fitur & Tampilan Maksimal',
-    price: 'Rp 2.500.000',
-    period: 'sekali bayar',
-    desc: 'Paket lengkap untuk performa bisnis maksimal, siap ditemukan di Google, dan fitur booking interaktif.',
-    isPopular: false,
-    features: [
-      { text: 'Custom Domain (.com / .id)', included: true },
-      { text: 'Cloud Hosting (Dedicated/Fast)', included: true },
-      { text: '7 Halaman Website + Detail Page', included: true },
-      { text: 'SSL & Keamanan Website', included: true },
-      { text: 'Responsive Design (HP & Desktop)', included: true },
-      { text: 'WhatsApp Direct CTA', included: true },
-      { text: '4x Revisi Layout & Konten', included: true },
-      { text: 'Garansi Maintenance 30 Hari', included: true },
-      { text: 'Custom Design Interaktif', included: true },
-      { text: 'Copywriting Lengkap & Mendalam', included: true },
-      { text: 'Basic SEO & Setup Google Search Console', included: true },
-      { text: 'Form Booking Otomatis ke WA', included: true },
-    ],
-    ctaText: 'Pilih Premium',
-    href: 'https://wa.me/628982177722?text=Halo%20Studion%20Web,%20saya%20tertarik%20dengan%20paket%20Premium',
-  },
-];
-
-const faqs = [
-  {
-    q: 'Apakah harga di atas sudah termasuk Domain dan Hosting?',
-    a: 'Sudah. Semua paket sudah mencakup setup hosting kencang berstandar global dan bantuan konfigurasi custom domain pilihan Anda.',
-  },
-  {
-    q: 'Berapa lama proses pengerjaan websitenya?',
-    a: 'Rata-rata pengerjaan memakan waktu 3–7 hari kerja tergantung dari kelengkapan materi dan kompleksitas paket yang dipilih.',
-  },
-  {
-    q: 'Bagaimana jika saya memiliki alokasi anggaran khusus?',
-    a: 'Sangat fleksibel. Anda dapat mendiskusikannya langsung via WhatsApp untuk penyesuaian ruang lingkup fitur sesuai anggaran yang disiapkan.',
-  },
-];
+import { pricingPlans, faqs } from '../data/pricing';
 ---
 
 <Layout title="Transparansi Biaya & Paket Website — Studion Web">
-  <Navbar />
-
-  <main class="pt-20 pb-20">
+  <main class="pt-32 md:pt-36 pb-20">
     <!-- HEADER PRICING -->
     <section class="max-w-4xl mx-auto px-4 text-center mb-16">
-      <div class="inline-flex items-center gap-2 bg-yellow-300 text-slate-950 font-black text-xs uppercase px-4 py-1.5 rounded-full border border-yellow-400 mb-4">
+      <div class="reveal inline-flex items-center gap-2 bg-yellow-300 text-slate-950 font-black text-xs uppercase px-4 py-1.5 rounded-full border border-yellow-400 mb-4">
         <Sparkles class="w-3.5 h-3.5" />
         <span>TRANSPARENT PRICING</span>
       </div>
 
-      <h1 class="text-4xl sm:text-6xl font-black text-slate-900 font-heading tracking-tight leading-tight mb-4">
+      <h1 class="reveal delay-100 text-4xl sm:text-6xl font-black text-slate-900 font-heading tracking-tight leading-tight mb-4">
         Investasi Tepat Untuk <br />
         <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-blue-500">
           Pertumbuhan Bisnis Anda.
         </span>
       </h1>
 
-      <p class="text-slate-600 text-base sm:text-lg font-medium max-w-2xl mx-auto leading-relaxed">
-        Tanpa biaya tersembunyi. Dapatkan website berkualitas tinggi, kencang,
-        dan siap memberikan hasil nyata untuk bisnis Anda.
+      <p class="reveal delay-200 text-slate-600 text-base sm:text-lg font-medium max-w-2xl mx-auto leading-relaxed">
+        Tanpa biaya tersembunyi. Pilih paket yang paling sesuai, lalu diskusikan
+        detail kebutuhan bisnis Anda bersama kami.
       </p>
     </section>
 
     <!-- PRICING CARDS GRID -->
     <section class="max-w-6xl mx-auto px-4 mb-20">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
-        {pricingPlans.map((plan) => (
+        {pricingPlans.map((plan, index) => (
           <div
-            class={`relative rounded-3xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 ${
+            class={`reveal relative rounded-3xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 ${
               plan.isPopular
                 ? 'bg-slate-900 text-white shadow-2xl border-2 border-blue-500 scale-100 md:-translate-y-2'
                 : 'bg-white/80 backdrop-blur-md text-slate-900 border border-slate-200/90 shadow-lg'
             }`}
+            style={`--reveal-delay: ${index * 80}ms`}
           >
             {/* BEST VALUE BADGE */}
             {plan.isPopular && (
-              <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-yellow-400 to-amber-300 text-slate-950 font-extrabold text-[11px] tracking-wider uppercase px-4 py-1.5 rounded-full shadow-md">
+              <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-yellow-400 to-amber-300 text-slate-950 font-extrabold text-[11px] tracking-wider uppercase px-4 py-1.5 rounded-full shadow-md whitespace-nowrap">
                 {plan.badge}
               </div>
             )}
@@ -139,11 +49,11 @@ const faqs = [
             <div>
               {/* Card Header */}
               <div class="flex items-center justify-between gap-2 mb-3">
-                <h3
+                <h2
                   class={`text-xl font-bold font-heading ${plan.isPopular ? 'text-white' : 'text-slate-900'}`}
                 >
                   {plan.name}
-                </h3>
+                </h2>
                 {!plan.isPopular && (
                   <span class="text-[10px] font-bold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">
                     {plan.badge}
@@ -223,15 +133,15 @@ const faqs = [
 
     <!-- CUSTOM BUDGET BANNER -->
     <section class="max-w-4xl mx-auto px-4 mb-20">
-      <div class="bg-gradient-to-r from-blue-900 to-slate-900 text-white rounded-3xl p-8 sm:p-10 border border-slate-800 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      <div class="reveal bg-gradient-to-r from-blue-900 to-slate-900 text-white rounded-3xl p-8 sm:p-10 border border-slate-800 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
         <div>
           <div class="inline-flex items-center gap-1.5 text-yellow-400 font-bold text-xs uppercase mb-2">
             <Zap class="w-4 h-4 fill-yellow-400" />
             <span>Punya Alokasi Anggaran Spesifik?</span>
           </div>
-          <h3 class="text-xl sm:text-2xl font-black font-heading mb-2">
+          <h2 class="text-xl sm:text-2xl font-black font-heading mb-2">
             Mari Diskusi & Sesuaikan Kebutuhan Anda
-          </h3>
+          </h2>
           <p class="text-slate-300 text-xs sm:text-sm font-medium max-w-lg">
             Kami siap membantu menyesuaikan ruang lingkup fitur agar sesuai
             dengan anggaran yang Anda alokasikan.
@@ -251,7 +161,7 @@ const faqs = [
 
     <!-- FAQ SECTION -->
     <section class="max-w-3xl mx-auto px-4">
-      <div class="text-center mb-10">
+      <div class="reveal text-center mb-10">
         <h2 class="text-2xl sm:text-3xl font-black font-heading text-slate-900 mb-2">
           Pertanyaan Umum (FAQ)
         </h2>
@@ -261,12 +171,15 @@ const faqs = [
       </div>
 
       <div class="space-y-4">
-        {faqs.map((faq) => (
-          <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs">
-            <h4 class="text-base font-bold text-slate-900 font-heading mb-2 flex items-start gap-2">
+        {faqs.map((faq, index) => (
+          <div
+            class="reveal bg-white border border-slate-200/80 rounded-2xl p-5 shadow-xs"
+            style={`--reveal-delay: ${index * 70}ms`}
+          >
+            <h3 class="text-base font-bold text-slate-900 font-heading mb-2 flex items-start gap-2">
               <HelpCircle class="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
               <span>{faq.q}</span>
-            </h4>
+            </h3>
             <p class="text-slate-600 text-xs sm:text-sm font-medium leading-relaxed pl-7">
               {faq.a}
             </p>
